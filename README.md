@@ -1,8 +1,16 @@
-# GUGU AI – Overview (prototype)
+# GUGU AI – Dashboard Overview
 
-The GUGU AI dashboard **Overview** screen as a Next.js app: sidebar, animated Gugu hero, starter chips and the scripted Gugu assistant (interview setup, desktop downloads, API keys, free providers, plans), with light/dark themes.
+The upgraded GUGU AI Overview is a Next.js App Router workspace with:
 
-Built with Next.js 16 (App Router), React 19 and TypeScript. No backend, no environment variables.
+- a simplified Overview-only sidebar and account menu
+- current-plan and plan-upgrade controls
+- a three-step desktop setup journey
+- Interview Copilot session creation and session history
+- Shadow Friend remote-screen connection controls
+- a Gugu AI chatbot with setup and provider guidance
+- profile settings, light/dark themes, and responsive mobile behavior
+
+Built with Next.js 16 (App Router), React 19 and TypeScript. Session, profile and setup interactions are browser-backed prototypes until the existing account APIs are supplied.
 
 ## Run locally
 
@@ -33,15 +41,22 @@ If teammates see a Vercel login screen instead of the app, check **Project → S
 
 | File | What it holds |
 | --- | --- |
-| `lib/gugu.ts` | All of Gugu's copy and flows: replies, buttons, chips, sidebar items, free-provider list, app version, and the `HAS_PLAN` prototype flag |
-| `components/overview/Overview.tsx` | Page layout: sidebar, header, hero, chips, thread, composer, theme toggle |
+| `lib/gugu.ts` | Gugu's copy and flows: replies, setup actions, plans and free-provider links |
+| `lib/client.ts` | Browser setup progress, detected OS and returning-visit state |
+| `components/overview/Overview.tsx` | Sidebar, setup cards, primary features, account menu, modals and chatbot |
+| `components/overview/SetupStrip.tsx` | The setup progress strip under the header |
 | `components/overview/BotMessage.tsx` | One Gugu reply: "thinking" pause, word-by-word streaming, cards and option buttons |
+| `components/overview/UploadCard.tsx` | The resume drop zone and file picker shown in the chat |
 | `app/globals.css` | All styles and the light/dark theme tokens |
 | `public/` | Gugu logo, plus the body and head images used for the nodding hero animation |
 
 ### Common edits
 
 - **Change what Gugu says:** edit `respond()` in `lib/gugu.ts`. Wrap words in `**double asterisks**` to make them bold.
-- **Show the "already has a plan" flow:** set `HAS_PLAN = true` in `lib/gugu.ts`.
+- **Change the setup steps:** edit `STEPS` in `lib/gugu.ts`. The strip shows "You're all set" when the last step is done and stays hidden on later visits.
+- **Set the real plans and prices:** edit `PLANS` in `lib/gugu.ts`. Live payments must use the existing Razorpay checkout.
+- **Set the link that opens the desktop app:** replace the placeholder `APP_KEYS_LINK` (`gugu://api-keys`) in `lib/gugu.ts` with the link the desktop app registers.
+- **Start the setup flow again:** progress is saved in the browser, so clear this site's data (or remove `gugu-setup` from `localStorage`) and reload.
+- **Connect real data:** setup progress, the plan, the download and the resume upload are simulated in the browser. Replace `lib/client.ts` and `setupAfter()` in `lib/gugu.ts` with calls to the account, checkout and installers.
 - **Hook sidebar items up to real pages:** sidebar clicks currently reply with "Opening …". Replace `openPage` in `Overview.tsx` with `router.push(...)` once those routes exist.
 - **Move into the main site:** copy `components/overview`, `lib/gugu.ts`, the images in `public/` and the styles in `app/globals.css` into the existing Next.js app, then render `<Overview />` on the dashboard route.
