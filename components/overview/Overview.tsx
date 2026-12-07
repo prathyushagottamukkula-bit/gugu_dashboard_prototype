@@ -184,26 +184,12 @@ export default function Overview() {
         setModal("past");
         return;
       }
-      if (action === "currentSession") {
-        const current = sessions.find((session) => session.status === "active");
-        if (current) {
-          post(label, {
-            text: `Your active session is **${current.name}** for ${current.company || "your interview"}. Open GUGU on your desktop to continue.`,
-          });
-        } else {
-          post(label, {
-            text: "There is no active session yet.",
-            options: [{ label: "Create a session", action: "createSession", primary: true }],
-          });
-        }
-        return;
-      }
       const setup = setupAfter(client.setup, action);
       if (setup !== client.setup) saveSetup(setup);
       post(label, respond(action, { setup, os: client.os }));
       scrollDown();
     },
-    [client, post, scrollDown, sessions],
+    [client, post, scrollDown],
   );
 
   const send = () => {
@@ -228,6 +214,7 @@ export default function Overview() {
   };
 
   const setupComplete = !!client?.setup.app && !!client?.setup.added && !!client?.setup.plan;
+  const setupProgress = [client?.setup.app, client?.setup.added, client?.setup.plan].filter(Boolean).length;
   const planName = PLANS.find((plan) => plan.id === client?.setup.plan)?.name ?? "Free";
   const activeSession = sessions.find((session) => session.status === "active");
   const pastSessions = sessions.filter((session) => session.status === "completed");
@@ -369,50 +356,41 @@ export default function Overview() {
                 <img className="chat-bird-head" src="/gugu-head.png" alt="" />
               </div>
               <h2 id="chat-heading">{greeting(client?.setup ?? null).hello} How can I help?</h2>
-              <p>Ask about interviews, setup, API keys or plans.</p>
-              <div className="quick-questions">
-                <button onClick={() => ask("I have an interview", "interview")}><b>I have an interview</b><span>Get set up and start practising</span></button>
-                <button onClick={() => ask("Where do I add my API key?", "keys")}><b>Where do I add my API key?</b><span>Keys stay on your device</span></button>
-                <button onClick={() => ask("Show free API key providers", "free")}><b>Show free API keys</b><span>Providers with free-tier options</span></button>
-                <button onClick={() => ask("Download the desktop app", "download")}><b>Download the desktop app</b><span>Windows, Mac or Linux</span></button>
-                <button onClick={() => setModal("subscription")}><b>Choose a plan</b><span>View available plans</span></button>
-                <button onClick={() => ask("Upload my resume", "resume")}><b>Upload my resume</b><span>Keep it handy for sessions</span></button>
-              </div>
+              <p>Ask GUGU anything, or explore the tools below.</p>
             </section>
 
-            {setupComplete ? (
-              <section className="setup-complete">
-                <span aria-hidden="true">✓</span>
-                <div>
-                  <b>Setup complete</b>
-                  <small>{planName} plan · Desktop app ready</small>
-                </div>
-                <div className="setup-complete-actions">
-                  <button className="primary" onClick={() => setModal("session")}>Create a session</button>
-                  <button onClick={() => setModal("past")}>Past sessions</button>
-                </div>
-              </section>
-            ) : (
-              <section className="setup-section">
+            {!setupComplete && (
+              <section className="setup-section" aria-labelledby="setup-heading">
                 <div className="section-heading">
-                  <div><small>Get started</small><h2>Set up GUGU AI</h2></div>
-                  <span>{[client?.setup.app, client?.setup.added, client?.setup.plan].filter(Boolean).length}/3</span>
+                  <div><small>GET STARTED</small><h2 id="setup-heading">Set up GUGU AI</h2></div>
+                  <span>{setupProgress} of 3</span>
                 </div>
-                <div className="setup-grid">
-                  <article className={client?.setup.app ? "setup-card done" : "setup-card"}>
+                <div
+                  className="setup-progress"
+                  role="progressbar"
+                  aria-label="Setup progress"
+                  aria-valuemin={0}
+                  aria-valuemax={3}
+                  aria-valuenow={setupProgress}
+                  aria-valuetext={`${setupProgress} of 3 steps complete`}
+                >
+                  <span style={{ width: `${(setupProgress / 3) * 100}%` }} />
+                </div>
+                <div className="setup-list">
+                  <article className={`setup-step${client?.setup.app ? " done" : ""}`}>
                     <span className="step-number">{client?.setup.app ? "✓" : "1"}</span>
-                    <div><b>Download desktop app</b><p>Install GUGU AI on your Windows, Mac or Linux computer.</p></div>
+                    <div className="setup-step-copy"><b>Install the desktop app</b><small>For Windows, Mac, or Linux</small></div>
                     <button onClick={() => ask("Download the desktop app", "download")}>{client?.setup.app ? "Downloaded" : "Download app"}</button>
                   </article>
-                  <article className={client?.setup.added ? "setup-card done" : "setup-card"}>
+                  <article className={`setup-step${client?.setup.added ? " done" : ""}`}>
                     <span className="step-number">{client?.setup.added ? "✓" : "2"}</span>
-                    <div><b>Add API key in desktop app</b><p>Open Settings → API Keys. Your key stays locally on your device.</p></div>
-                    <button onClick={() => ask("How do I add my API key?", "keys")}>View instructions</button>
+                    <div className="setup-step-copy"><b>Connect an AI model</b><small>Add your API key in the desktop app</small></div>
+                    <button onClick={() => ask("How do I add my API key?", "keys")}>How to add it</button>
                   </article>
-                  <article className={client?.setup.plan ? "setup-card done" : "setup-card"}>
+                  <article className={`setup-step${client?.setup.plan ? " done" : ""}`}>
                     <span className="step-number">{client?.setup.plan ? "✓" : "3"}</span>
-                    <div><b>Choose a plan</b><p>Select Free, Monthly, Quarterly or Annual access.</p></div>
-                    <button onClick={() => setModal("subscription")}>{client?.setup.plan ? "Change plan" : "Choose plan"}</button>
+                    <div className="setup-step-copy"><b>Choose a plan</b><small>Select the access option that suits you</small></div>
+                    <button onClick={() => setModal("subscription")}>{client?.setup.plan ? "Change plan" : "View plans"}</button>
                   </article>
                 </div>
               </section>
@@ -428,11 +406,10 @@ export default function Overview() {
                   <p>Your real-time interview companion. Create a session, connect your desktop app, and get AI assistance during your interview.</p>
                 </div>
                 <div className="feature-actions">
-                  <button className="primary" onClick={() => setModal("session")}>Create a session</button>
-                  <button onClick={() => activeSession ? post(null, { text: `Your active session is **${activeSession.name}** for ${activeSession.company || "your interview"}. Open GUGU on your desktop to continue.`, options: [{ label: "Complete session", action: "home" }] }) : post(null, { text: "There is no active session yet. Create one to sync it with the GUGU desktop app.", options: [{ label: "Create a session", action: "interview", primary: true }] })}>
-                    Current session{activeSession ? ` · ${activeSession.name}` : ""}
-                  </button>
+                  <button className="primary" onClick={() => ask("I have an interview", "interview")}>Have an interview?</button>
                   <button onClick={() => setModal("past")}>Past sessions{pastSessions.length ? ` · ${pastSessions.length}` : ""}</button>
+                  <button onClick={() => ask("Show free API key providers", "free")}>Show free API keys</button>
+                  <button onClick={() => ask("Upload my resume", "resume")}>Upload my resume</button>
                 </div>
               </article>
 
@@ -449,7 +426,7 @@ export default function Overview() {
                   {remoteStatus === "connected" ? "Connection active" : remoteStatus === "waiting" ? "Waiting for approval" : "Not connected"}
                 </div>
                 <button className="primary" onClick={() => setModal("remote")}>
-                  {remoteStatus === "connected" ? "Manage connection" : "Connect Shadow Friend"}
+                  {remoteStatus === "connected" ? "Manage connection" : "Need a Shadow Friend?"}
                 </button>
               </article>
             </section>

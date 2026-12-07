@@ -90,54 +90,37 @@ header h1 { margin: 0; font-size: 18px; }
 .chat-bird-head { transform-origin: 72% 34%; animation: chat-nod 4s ease-in-out infinite; }
 .chat-hero h2 { margin: 5px 0 3px; font-size: 26px; letter-spacing: -0.55px; }
 .chat-hero > p { margin: 0 0 14px; color: var(--mute); }
-.quick-questions { width: min(800px, 100%); display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
-.quick-questions button { position: relative; min-height: 60px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; border: 1px solid var(--line); border-radius: 13px; background: var(--card); color: var(--ink); padding: 9px 42px 9px 15px; text-align: left; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035); transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease; }
-.quick-questions button::after { content: "→"; position: absolute; top: 50%; right: 15px; color: var(--mute); font-size: 16px; transform: translateY(-50%); }
-.quick-questions button:first-child { border-color: var(--accent-line); background: var(--accent-soft); }
-.quick-questions button:first-child b { color: var(--accent); }
-.quick-questions button:hover { transform: translateY(-2px); border-color: var(--accent-line); background: var(--accent-soft); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.07); }
-.quick-questions button b { font-size: 13px; }
-.quick-questions button span { color: var(--mute); font-size: 12px; }
-
 @keyframes chat-bob { 50% { transform: translateY(-5px); } }
 @keyframes chat-nod { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(7deg); } 60% { transform: rotate(-3deg); } }
 
-.setup-section, .setup-complete, .feature-card, .assistant-panel { border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
-.setup-section { padding: 18px; }
-.section-heading { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+.setup-section, .feature-card, .assistant-panel { border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+.setup-section { padding: 18px 22px 10px; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .section-heading small { color: var(--mute); font-weight: 700; }
 .section-heading h2 { margin: 2px 0 0; font-size: 21px; }
-.section-heading > span { padding: 5px 9px; border-radius: 999px; background: var(--soft); color: var(--mute); font-size: 12px; font-weight: 800; }
-.setup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.setup-card { min-height: 152px; display: grid; grid-template-columns: 34px 1fr; align-content: start; column-gap: 10px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); transition: transform 0.18s ease, border-color 0.18s ease; }
-.setup-card:hover { transform: translateY(-2px); border-color: var(--accent-line); }
-.setup-card.done { border-color: var(--accent-line); background: var(--accent-soft); }
-.step-number { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--mute); font-weight: 800; }
-.setup-card.done .step-number { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
-.setup-card b { display: block; font-size: 15px; }
-.setup-card p { min-height: 48px; margin: 5px 0 12px; color: var(--mute); font-size: 13px; }
-.setup-card button { grid-column: 1 / -1; min-height: 38px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: var(--ink); font-weight: 700; transition: background 0.18s ease, border-color 0.18s ease; }
-.setup-card button:hover { border-color: var(--accent-line); background: var(--accent-soft); }
-.setup-card.done button { border-color: var(--accent-line); }
-.setup-complete { min-height: 66px; display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 10px; padding: 10px 14px; }
-.setup-complete { border-color: var(--accent-line); background: var(--accent-soft); }
-.setup-complete > span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 800; }
-.setup-complete div { display: flex; flex-direction: column; }
-.setup-complete small { color: var(--mute); }
-.setup-complete button { border: 1px solid var(--line); border-radius: 9px; background: var(--card); color: var(--ink); padding: 8px 12px; }
-.setup-complete-actions { display: flex; justify-content: flex-end; gap: 8px; }
-.setup-complete-actions button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-
+.section-heading > span { padding: 5px 9px; border-radius: 999px; background: var(--soft); color: var(--mute); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.setup-progress { height: 4px; overflow: hidden; margin-bottom: 5px; border-radius: 999px; background: var(--soft); }
+.setup-progress span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width 0.2s ease; }
+.setup-list { display: grid; }
+.setup-step { min-height: 68px; display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; column-gap: 12px; padding: 8px 2px; border-top: 1px solid var(--line); }
+.setup-step:first-child { border-top: 0; }
+.setup-step-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.setup-step-copy b { font-size: 14px; }
+.setup-step-copy small { color: var(--mute); font-size: 12px; }
+.step-number { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--mute); font-weight: 800; }
+.setup-step.done .step-number { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.setup-step button { min-height: 36px; border: 1px solid var(--line); border-radius: 9px; background: var(--bg); color: var(--ink); padding: 7px 12px; font-size: 12px; font-weight: 700; white-space: nowrap; transition: background 0.18s ease, border-color 0.18s ease; }
+.setup-step button:hover { border-color: var(--accent-line); background: var(--accent-soft); }
 .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
 .feature-card { min-height: 252px; display: grid; grid-template-columns: 64px 1fr; align-content: start; gap: 12px 14px; padding: 20px; box-shadow: 0 6px 22px rgba(0, 0, 0, 0.04); transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
 .feature-card:hover { transform: translateY(-2px); border-color: var(--accent-line); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08); }
 .feature-icon { width: 64px; height: 64px; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--soft); }
 .feature-icon svg { width: 36px; height: 36px; fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.feature-icon img { width: 100%; height: 100%; object-fit: contain; }
+.feature-icon img { width: 100%; height: 100%; object-fit: contain; filter: var(--logo-filter); }
 .feature-copy { align-self: center; }
 .feature-copy small { color: var(--accent); font-size: 18px; font-weight: 800; }
 .feature-copy p { max-width: 620px; margin: 5px 0 0; color: var(--mute); }
-.feature-actions { grid-column: 1 / -1; display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 8px; margin-top: 8px; }
+.feature-actions { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
 .feature-card button, .modal button, .plan-card button { min-height: 42px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--ink); font-weight: 700; transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease; }
 .feature-card button.primary, .modal button.primary, .plan-card button:not(:disabled), .plan-card.current button { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .feature-card button:not(.primary):hover, .modal button:not(.primary):hover { border-color: var(--accent-line); background: var(--accent-soft); }
@@ -267,8 +250,6 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
 
 @media (max-width: 980px) {
   .feature-grid { grid-template-columns: 1fr; }
-  .setup-grid { grid-template-columns: 1fr; }
-  .setup-card { min-height: 130px; }
   .plan-grid { grid-template-columns: 1fr 1fr; }
   .plans { grid-template-columns: 1fr 1fr; }
 }
@@ -284,10 +265,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
   .chat-hero { min-height: 250px; padding-top: 0; }
   .chat-bird { width: 72px; height: 72px; }
   .chat-hero h2 { font-size: 20px; }
-  .quick-questions { grid-template-columns: 1fr; }
-  .quick-questions button { min-height: 58px; }
   .setup-section { padding: 12px; }
-  .setup-card { min-height: 118px; }
   .feature-card { grid-template-columns: 48px 1fr; min-height: 0; padding: 14px; }
   .feature-icon { width: 48px; height: 48px; }
   .feature-icon svg { width: 30px; height: 30px; }
@@ -296,7 +274,7 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
   .comp { height: 50px; }
   .model-select { width: 88px; padding-right: 4px; }
   .icon, .send { width: 44px; height: 44px; }
-  .account-button, .nav, .setup-card button, .feature-card button, .modal button { min-height: 44px; }
+  .account-button, .nav, .setup-step button, .feature-card button, .modal button { min-height: 44px; }
   .form-grid, .plan-grid { grid-template-columns: 1fr; }
   .plans { grid-template-columns: 1fr; }
   .modal-backdrop { align-items: end; padding: 0; }
@@ -311,7 +289,4 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px s
   .settings-heading .setup-badge { grid-row: 2; justify-self: start; }
   .join-row { flex-direction: column; }
   .join-row button { width: 100%; }
-  .setup-complete { grid-template-columns: 34px 1fr; }
-  .setup-complete-actions { grid-column: 1 / -1; width: 100%; }
-  .setup-complete-actions button { flex: 1; }
 }

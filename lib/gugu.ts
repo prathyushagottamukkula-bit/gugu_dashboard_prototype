@@ -13,7 +13,6 @@ export type PlanId = "free" | "monthly" | "quarterly" | "annual";
 export type Action =
   | "interview"
   | "createSession"
-  | "currentSession"
   | "pastSessions"
   | "download"
   | "dl_pick"
@@ -299,7 +298,6 @@ function interviewReply(setup: Setup): BotReply {
       options: [
         { label: "Create a session", action: "createSession", primary: true },
         { label: "Past sessions", action: "pastSessions" },
-        { label: "Current session", action: "currentSession" },
       ],
     };
   }
@@ -327,11 +325,6 @@ export function respond(action: Action, ctx: Context): BotReply {
       return {
         text: "Your completed interview sessions and available transcripts are listed in **Past sessions**.",
         options: [{ label: "View past sessions", action: "pastSessions", primary: true }],
-      };
-    case "currentSession":
-      return {
-        text: "I’ll check whether you have a current interview session.",
-        options: [{ label: "Check current session", action: "currentSession", primary: true }],
       };
     case "download":
       return ctx.os ? downloadReply(ctx.os, setup) : pickOsReply(setup);
