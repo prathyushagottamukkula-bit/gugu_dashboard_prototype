@@ -168,6 +168,12 @@ export const FREE_PROVIDERS = [
   { name: "Groq", blurb: "Fast free tier for open models", url: "https://console.groq.com/keys" },
 ];
 
+export const OPENAI_API_PROVIDER = {
+  name: "OpenAI API (ChatGPT)",
+  blurb: "API billing is separate from ChatGPT; promotional credits may be available to eligible accounts.",
+  url: "https://platform.openai.com/api-keys",
+};
+
 /* ---------- Replies ---------- */
 
 /**

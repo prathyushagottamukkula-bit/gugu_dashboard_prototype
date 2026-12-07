@@ -6,6 +6,7 @@ import {
   APP_KEYS_LINK,
   APP_VERSION,
   FREE_PROVIDERS,
+  OPENAI_API_PROVIDER,
   PLANS,
   plain,
   tokenize,
@@ -142,6 +143,16 @@ export default function BotMessage({ id, reply, setup, onPick, onResume, onProgr
                 </a>
               </div>
             ))}
+            <small className="provider-section-label">API with separate billing</small>
+            <div className="free">
+              <div>
+                <b>{OPENAI_API_PROVIDER.name}</b>
+                <small>{OPENAI_API_PROVIDER.blurb}</small>
+              </div>
+              <a href={OPENAI_API_PROVIDER.url} target="_blank" rel="noopener noreferrer">
+                Get key ↗
+              </a>
+            </div>
           </div>
         )}
 
